@@ -1,0 +1,9 @@
+# h_t_independent.4d
+# T es independiente de X/Y/Z: la misma (x,y,z)=(0,0,0) en dos capas t
+# distintas guarda valores distintos. La celda (0,0,0,0) vale 5 y la
+# celda (0,0,0,1) vale 7: mover en T no toca ninguna otra coordenada.
+INC INC INC INC INC        ; (0,0,0,0) = 5
+T+                         ; misma (x,y,z), t = 1
+INC INC INC INC INC INC INC ; (0,0,0,1) = 7
+OUT                        ; imprime 7
+HALT

@@ -1,0 +1,22 @@
+# ca_4d.4dca
+# Semilla del laboratorio CA 4D (autómatas celulares en Z^4, vecindad de
+# Manhattan 1: 8 vecinos ±x ±y ±z ±t, regla B3/S23).
+#
+# Dos patrones independientes:
+#   - oscilador 4D genuino de periodo 2 (encontrado por búsqueda): cuatro
+#     celdas en el hiperplano x=-1 alternan entre dos estados de 4 celdas;
+#   - bloque 2x2 en el plano z=0, t=0: estable (cada celda tiene 2 vecinos
+#     y ningún nacimiento supera 3).
+#
+# Uso:
+#   python 4dlang.py ca examples/ca_4d.4dca --steps 10
+# Esperado: oscilador periodo 2, 8 celdas vivas finales (4+4), sin extinción.
+
+-1 -1 -1 -1
+-1 -1 0 0
+-1 0 -1 0
+-1 0 0 -1
+5 0 0 0
+6 0 0 0
+5 1 0 0
+6 1 0 0

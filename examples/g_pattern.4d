@@ -1,0 +1,14 @@
+# g_pattern.4d
+# Patrón en memoria: la "cruz 4D". Escribe un marcador en los 8 vecinos
+# del origen, dos por cada eje (positivo y negativo). Usa coordenadas
+# negativas: las 8 celdas quedan a distancia exactamente 1.
+X+ INC                  # (+1,0,0,0)
+X- X- INC               # (-1,0,0,0)
+X+ Y+ INC               # (0,+1,0,0)
+Y- Y- INC               # (0,-1,0,0)
+Y+ Z+ INC               # (0,0,+1,0)
+Z- Z- INC               # (0,0,-1,0)
+Z+ T+ INC               # (0,0,0,+1)
+T- T- INC               # (0,0,0,-1)
+T+
+HALT

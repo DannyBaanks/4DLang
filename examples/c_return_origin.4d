@@ -1,0 +1,4 @@
+# c_return_origin.4d
+# Regreso al origen: cada eje se recorre en + y luego en -.
+# Trayectoria cerrada en las cuatro dimensiones.
+X+ X- Y+ Y- Z+ Z- T+ T- HALT

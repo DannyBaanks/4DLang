@@ -1,0 +1,11 @@
+# e_loop_xy.4d
+# Bucle usando DOS coordenadas (X e Y): paseo en "L" repetido.
+# Cada iteración visita (1,0,0,0) y (1,1,0,0).
+INC INC INC INC            ; contador = 4
+loop:
+  X+ INC                   ; escribe (1,0,0,0)
+  Y+ INC                   ; escribe (1,1,0,0)
+  X- Y-                    ; vuelve al origen
+  DEC
+  JNZ loop
+HALT

@@ -1,0 +1,40 @@
+# hypercube.4d
+# Recorre los 16 vértices de un hipercubo 4D {0,1}^4.
+#
+# La trayectoria es una ciclo Hamiltoniano en código Gray: cada paso
+# cambia EXACTAMENTE una coordenada. Los 16 vértices no están
+# hardcodeados como resultados: el programa los genera recorriéndolos
+# geométricamente con las instrucciones del lenguaje.
+#
+# El contador de vueltas vive en la celda (0,0,0,0), que coincide con
+# el vértice 0000. En cada vértice se escribe un marcador (INC) y se
+# emite (OUT). El ciclo completo:
+#
+#   0000 -> 1000 -> 1100 -> 0100 -> 0110 -> 1110 -> 1010 -> 0010
+#       -> 0011 -> 1011 -> 1111 -> 0111 -> 0101 -> 1101 -> 1001
+#       -> 0001 -> (0000)
+#
+# 3 vueltas al ciclo -> 45 marcadores emitidos, 16 celdas visitadas.
+
+INC INC INC                ; contador de vueltas = 3
+
+tour:
+  X+ INC OUT               ; 1000
+  Y+ INC OUT               ; 1100
+  X- INC OUT               ; 0100
+  Z+ INC OUT               ; 0110
+  X+ INC OUT               ; 1110
+  Y- INC OUT               ; 1010
+  X- INC OUT               ; 0010
+  T+ INC OUT               ; 0011
+  X+ INC OUT               ; 1011
+  Y+ INC OUT               ; 1111
+  X- INC OUT               ; 0111
+  Z- INC OUT               ; 0101
+  X+ INC OUT               ; 1101
+  Y- INC OUT               ; 1001
+  X- INC OUT               ; 0001
+  T-                       ; vuelve al origen (0000)
+  DEC
+  JNZ tour
+  HALT

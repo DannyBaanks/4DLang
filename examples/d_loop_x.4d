@@ -1,0 +1,14 @@
+# d_loop_x.4d
+# Bucle usando UNA coordenada: la "pared" (valor 4) vive en (5,0,0,0).
+# El cuerpo camina +X escribiendo las celdas (k,0,0,0), k=1..4, y
+# termina al encontrar una celda distinta de cero.
+X+ X+ X+ X+ X+             ; al muro (5,0,0,0)
+INC INC INC INC            ; muro = 4
+X- X- X- X- X-             ; vuelve al origen
+loop:
+  X+                       ; avanza en X
+  JNZ done                 ; ¿encontró el muro?
+  INC OUT                  ; escribe e imprime la celda
+  JMP loop
+done:
+  HALT

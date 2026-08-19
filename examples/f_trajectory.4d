@@ -1,0 +1,4 @@
+# f_trajectory.4d
+# Trayectoria 4D no trivial: escalera diagonal que alterna los cuatro
+# ejes, de (0,0,0,0) a (3,3,3,3) sin pasar dos veces por el mismo punto.
+X+ Y+ X+ Z+ X+ T+ Y+ Z+ Y+ T+ Z+ T+ HALT

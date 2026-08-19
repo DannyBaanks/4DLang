@@ -1,0 +1,8 @@
+# b_write_four.4d
+# Escritura en cuatro posiciones diferentes, una por eje:
+#   (1,0,0,0)  (1,1,0,0)  (1,1,1,0)  (1,1,1,1)
+X+ INC
+Y+ INC
+Z+ INC
+T+ INC
+HALT
