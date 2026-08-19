@@ -181,6 +181,8 @@ memoria sparse, evolución determinista. Detecta extinción y osciladores
 | `f_trajectory.4d` | Trayectoria 4D no trivial (escalera diagonal a (3,3,3,3)) |
 | `g_pattern.4d` | Patrón en memoria: la cruz 4D (8 vecinos, coordenadas negativas) |
 | `h_t_independent.4d` | T independiente: (0,0,0,0)=5 y (0,0,0,1)=7 |
+| `fase_valor.4d` | Modelo (coordenada, fase) del quine de Malbolge: la fase vive en el VALOR de una única celda (2→3→2→3→2, ciclo cerrado, 0 diffs) |
+| `fase_t.4d` | El mismo autómata con la fase en la coordenada T: misma (x,y,z), distinto t = distinto estado lógico; salida idéntica a fase_valor |
 | `hypercube.4d` | Recorre los 16 vértices de un hipercubo {0,1}⁴ por un ciclo Hamiltoniano en código Gray: cada paso cambia exactamente una coordenada. 3 vueltas: 148 pasos, 16 celdas visitadas/escritas, output = 15·1 + 15·2 + 15·3 |
 | `ca_4d.4dca` | Semilla del laboratorio CA: un oscilador 4D genuino de periodo 2 (encontrado por búsqueda, cuatro celdas en el hiperplano x=−1) y un bloque 2×2 estable |
 

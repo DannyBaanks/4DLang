@@ -1,0 +1,40 @@
+# fase_t.4d
+# El MISMO automata que fase_valor.4d, pero la fase es la coordenada T:
+# la celda espacial (0,0,0) es SIEMPRE la misma y cada capa t guarda un
+# estado logico distinto -- la cuarta dimension que Malbolge no tenia,
+# donde el quine tuvo que esconder la fase en los valores (98 <-> 184).
+#
+# Estado por capa (indice espacial unico, fases en T):
+#   (0,0,0,0) = 2  fase 0: semilla (nunca se escribe)
+#   (0,0,0,1) = 3  fase 1
+#   (0,0,0,2) = 2  fase 2
+#   (0,0,0,3) = 3  fase 3
+#   (0,0,0,4) = 2  fase 4 = fase 0: ciclo cerrado
+#
+# La salida debe ser identica a fase_valor.4d (3 2 3 2): misma maquina,
+# distinta codificacion de la fase (valor vs coordenada).
+
+    INC INC       ; bootstrap de la semilla: (0,0,0,0) = 2 (fase 0)
+    T+            ; a la fase 1: (0,0,0,1)
+    INC INC INC   ; = 3
+    X+ X-         ; ciclo W (sin cambiar t)
+    OUT           ; 3
+    T+            ; a la fase 2: (0,0,0,2)
+    INC INC       ; = 2
+    Y+ Y-         ; ciclo W
+    OUT           ; 2
+    T+            ; a la fase 3: (0,0,0,3)
+    INC INC INC   ; = 3
+    Z+ Z-         ; ciclo W
+    OUT           ; 3
+    T+            ; a la fase 4: (0,0,0,4)
+    INC INC       ; = 2
+    X+ X-         ; ciclo W
+    OUT           ; 2
+    T- T- T- T-   ; vuelta a la fase 0: (0,0,0,0)
+    JNZ fin       ; ruteo: la semilla (0,0,0,0) == 2 sigue intacta
+    JMP err
+err:
+    HALT          ; nunca alcanzado: la semilla no se toco
+fin:
+    HALT

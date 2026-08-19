@@ -321,6 +321,74 @@ class ExampleTests(unittest.TestCase):
         self.assertEqual(machine.mem[(0, 0, 0, 1)], 7)
 
 
+class PhaseModelTests(unittest.TestCase):
+    """El modelo (coordenada, fase) del quine de Malbolge trasladado a 4DLang:
+    la misma celda espacial revisitada tras el ciclo W es un estado logico
+    distinto. Dos codificaciones equivalentes: fase en el VALOR (como
+    Malbolge, donde no hay cuarta coordenada) y fase en T (nativa)."""
+
+    def test_fase_valor_runs(self):
+        machine = run_src(EX.joinpath("fase_valor.4d").read_text(encoding="utf-8"))
+        self.assertTrue(machine.halted)
+        self.assertIsNone(machine.error)
+        self.assertEqual(machine.output, [3, 2, 3, 2])
+
+    def test_fase_valor_phase_in_values(self):
+        machine = run_src(EX.joinpath("fase_valor.4d").read_text(encoding="utf-8"))
+        st = machine.stats()
+        self.assertEqual(machine.written, {(0, 0, 0, 0)})
+        self.assertEqual(machine.mem[(0, 0, 0, 0)], 2)
+        self.assertEqual(st["capas_t"], 1)
+        self.assertEqual(st["t_max"], 0)
+
+    def test_fase_valor_rmw_previo_no_cero(self):
+        machine = run_src(EX.joinpath("fase_valor.4d").read_text(encoding="utf-8"),
+                         trace=True)
+        phase_writes = [e for e in machine.trace
+                        if e["opcode"] in ("inc", "dec") and e["ip"] >= 2]
+        self.assertEqual(len(phase_writes), 4)
+        for entry in phase_writes:
+            self.assertNotEqual(entry["cell_before"], 0)
+
+    def test_fase_valor_cycle_closes(self):
+        machine = run_src(EX.joinpath("fase_valor.4d").read_text(encoding="utf-8"),
+                         trace=True)
+        self.assertEqual(machine.trace[-1]["ip"], 21)
+
+    def test_fase_t_runs(self):
+        machine = run_src(EX.joinpath("fase_t.4d").read_text(encoding="utf-8"))
+        self.assertTrue(machine.halted)
+        self.assertIsNone(machine.error)
+        self.assertEqual(machine.output, [3, 2, 3, 2])
+
+    def test_fase_t_phase_in_coordinate(self):
+        machine = run_src(EX.joinpath("fase_t.4d").read_text(encoding="utf-8"))
+        st = machine.stats()
+        self.assertEqual(machine.written,
+                         {(0, 0, 0, 0), (0, 0, 0, 1), (0, 0, 0, 2),
+                          (0, 0, 0, 3), (0, 0, 0, 4)})
+        self.assertEqual(machine.mem[(0, 0, 0, 0)], 2)
+        self.assertEqual(machine.mem[(0, 0, 0, 1)], 3)
+        self.assertEqual(machine.mem[(0, 0, 0, 2)], 2)
+        self.assertEqual(machine.mem[(0, 0, 0, 3)], 3)
+        self.assertEqual(machine.mem[(0, 0, 0, 4)], 2)
+        self.assertEqual(st["capas_t"], 5)
+        self.assertEqual(st["t_max"], 4)
+
+    def test_fase_t_cycle_closes(self):
+        machine = run_src(EX.joinpath("fase_t.4d").read_text(encoding="utf-8"),
+                         trace=True)
+        self.assertEqual(machine.trace[-1]["ip"], 35)
+
+    def test_fase_duality_output_identical(self):
+        value = run_src(EX.joinpath("fase_valor.4d").read_text(encoding="utf-8"))
+        coord = run_src(EX.joinpath("fase_t.4d").read_text(encoding="utf-8"))
+        self.assertEqual(value.output, coord.output)
+        self.assertEqual(value.halted, coord.halted)
+        self.assertIsNone(value.error)
+        self.assertIsNone(coord.error)
+
+
 class StatsAndCliTests(unittest.TestCase):
     def test_stats(self):
         machine = run_src("X+ X+ Y+ INC X- HALT")
